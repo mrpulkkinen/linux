@@ -374,7 +374,6 @@ static int br_nf_pre_routing_finish(struct net *net, struct sock *sk, struct sk_
 	struct net_device *dev = skb->dev, *br_indev;
 	const struct iphdr *iph = ip_hdr(skb);
 	struct rtable *rt;
-	int err;
 
 	br_indev = nf_bridge_get_physindev(skb, net);
 	if (!br_indev) {
@@ -423,7 +422,6 @@ free_skb:
 			return 0;
 		} else {
 			if (skb_dst(skb)->dev == dev) {
-bridged_dnat:
 				skb->dev = br_indev;
 				nf_bridge_update_protocol(skb);
 				nf_bridge_push_encap_header(skb);
@@ -652,9 +650,6 @@ static unsigned int br_nf_local_in(void *priv,
 		nf_bridge_push_encap_header(skb);
 		break;
 	}
-
-	ct = container_of(nfct, struct nf_conn, ct_general);
-	WARN_ON_ONCE(!nf_ct_is_confirmed(ct));
 
 	return ret;
 }

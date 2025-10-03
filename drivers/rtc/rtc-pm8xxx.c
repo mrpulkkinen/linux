@@ -653,7 +653,7 @@ static int pm8xxx_rtc_probe(struct platform_device *pdev)
 	return devm_rtc_register_device(rtc_dd->rtc);
 }
 
-static void pm8xxx_remove(struct platform_device *pdev)
+static void pm8xxx_shutdown(struct platform_device *pdev)
 {
 	struct pm8xxx_rtc *rtc_dd = platform_get_drvdata(pdev);
 
@@ -688,7 +688,6 @@ static int __init pm8xxx_rtc_driver_init(void) {
 }
 late_initcall(pm8xxx_rtc_driver_init);
 
-MODULE_ALIAS("platform:rtc-pm8xxx");
 MODULE_DESCRIPTION("PMIC8xxx RTC driver");
 MODULE_LICENSE("GPL v2");
 MODULE_AUTHOR("Anirudh Ghayal <aghayal@codeaurora.org>");
